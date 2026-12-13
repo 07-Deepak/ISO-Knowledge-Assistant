@@ -1,6 +1,9 @@
 """Streamlit application entry point."""
 
+import os
+
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 from backend.config import get_settings
 from backend.rag.document_loader import DocumentLoadError
@@ -24,6 +27,19 @@ from backend.services.evidence_service import (
 
 st.set_page_config(page_title="ISO Knowledge Assistant")
 
+
+def load_hosted_secrets() -> None:
+    """Expose Streamlit Cloud secrets through the existing env configuration."""
+    try:
+        secrets = st.secrets
+        for name in ("GEMINI_API_KEY", "GEMINI_MODEL", "APP_ENV", "LOG_LEVEL"):
+            if name in secrets and name not in os.environ:
+                os.environ[name] = str(secrets[name])
+    except StreamlitSecretNotFoundError:
+        return
+
+
+load_hosted_secrets()
 settings = get_settings()
 if not settings.gemini_api_key:
     st.error("Gemini API key is missing. Add GEMINI_API_KEY to the local .env file.")

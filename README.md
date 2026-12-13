@@ -55,6 +55,30 @@ Set `GEMINI_API_KEY` in `.env`. Never commit `.env` or put API keys in source co
 The default model is `gemini-3.5-flash-lite`; use a currently supported model if
 you change `GEMINI_MODEL`.
 
+## Deploy publicly with Streamlit Community Cloud
+
+1. Sign in at <https://share.streamlit.io/> using the GitHub account that owns
+   this repository.
+2. Select **Create app**, then choose repository
+   `07-Deepak/ISO-Knowledge-Assistant`, branch `main`, and app file
+   `frontend/app.py`.
+3. In **Advanced settings**, choose Python 3.12.
+4. Add these values in the app's **Secrets** settings (paste your real key only
+   into the private Secrets editor; never commit it):
+
+   ```toml
+   GEMINI_API_KEY = "your-real-key"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   ```
+
+5. Deploy. Streamlit Cloud will provide the final public URL after the build
+   succeeds.
+
+The app is public, so anyone with its URL can open it. Do not upload confidential
+company evidence: uploaded documents are sent to the Gemini API for analysis.
+Review your organization's data-handling rules before sharing the app or using
+real audit evidence.
+
 If PowerShell blocks virtual-environment activation, run commands using the
 environment's interpreter directly, for example:
 

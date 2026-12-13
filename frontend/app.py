@@ -1,9 +1,15 @@
 """Streamlit application entry point."""
 
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
+
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
 from backend.config import get_settings
 from backend.rag.document_loader import DocumentLoadError
@@ -42,7 +48,10 @@ def load_hosted_secrets() -> None:
 load_hosted_secrets()
 settings = get_settings()
 if not settings.gemini_api_key:
-    st.error("Gemini API key is missing. Add GEMINI_API_KEY to the local .env file.")
+    st.error(
+        "Gemini API key is missing. Add GEMINI_API_KEY to your local .env file "
+        "or to the app's Streamlit Cloud Secrets."
+    )
     st.stop()
 
 
